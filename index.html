@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>Сервісний запит по тренажеру</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f4f6f9;
+      color: #010333;
+    }
+    .service-request {
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+    .service-request__container {
+      background: #fff;
+      max-width: 640px;
+      width: 100%;
+      padding: 32px 24px 28px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+    .service-request__title {
+      margin: 0 0 8px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .service-request__subtitle {
+      margin: 0 0 20px;
+      font-size: 14px;
+      color: #4b4f63;
+    }
+    .service-request__order-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: #f0f3fa;
+      margin-bottom: 20px;
+    }
+    .service-request__order-label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .service-request__order-input {
+      border: none;
+      background: #fff;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 14px;
+      min-width: 120px;
+    }
+    .service-request__order-note {
+      font-size: 12px;
+      color: #7a819c;
+    }
+    .service-request__form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    label {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    input[type="text"],
+    input[type="tel"],
+    input[type="file"],
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: 14px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #d1d5e5;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      background: #fff;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    .service-request__submit {
+      margin-top: 4px;
+      align-self: flex-start;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: none;
+      background: #010333;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <section class="service-request">
+    <div class="service-request__container">
+      <h1 class="service-request__title">Сервісний запит по тренажеру</h1>
+      <p class="service-request__subtitle">Ви перейшли за QR-кодом з тренажера Interatletika. Заповніть форму — наша сервісна команда зв’яжеться з вами найближчим часом.</p>
+
+      <div class="service-request__order-box">
+        <span class="service-request__order-label">Номер замовлення:</span>
+        <input type="text" id="order-number" class="service-request__order-input" value="" readonly />
+        <span class="service-request__order-note">зчитано з QR-коду</span>
+      </div>
+
+      <form class="service-request__form">
+        <div class="form-group">
+          <label for="request-type">Що вас цікавить? *</label>
+          <select id="request-type" required>
+            <option value="">Оберіть варіант із списку</option>
+            <option value="service">Питання по сервісу / експлуатації</option>
+            <option value="repair">Потрібен ремонт тренажера</option>
+            <option value="buy">Цікавить купити додаткове обладнання</option>
+            <option value="other">Інше питання</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="client-name">Як до вас звертатись? *</label>
+          <input type="text" id="client-name" placeholder="Ім’я та прізвище" required />
+        </div>
+
+        <div class="form-group">
+          <label for="client-phone">Як з вами зв’язатись? *</label>
+          <input type="tel" id="client-phone" placeholder="+38 (0__) ___-__-__" required />
+        </div>
+
+        <div class="form-group">
+          <label for="client-comment">Ваш коментар *</label>
+          <textarea id="client-comment" rows="4" required></textarea>
+        </div>
+
+        <button type="submit" class="service-request__submit">Відправити запит</button>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const order = params.get("order");
+    document.getElementById("order-number").value = order || "не визначено";
+  </script>
+</body>
+</html>
